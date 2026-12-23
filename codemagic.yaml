@@ -1,0 +1,18 @@
+workflows:
+  skydive-ios:
+    name: Skydive iOS unsigned
+    instance_type: mac_mini_m2
+    max_build_duration: 60
+    environment:
+      xcode: 27.3
+    scripts:
+      - name: Install tools
+        script: |
+          brew install xcodegen ripgrep
+          curl --proto '=https' --tlsv1.2 -sSf https://sh.rustup.rs | sh -s -- -y --profile minimal
+      - name: Build unsigned IPA
+        script: |
+          export PATH="$HOME/.cargo/bin:$PATH"
+          bash Scripts/build-macos.sh
+    artifacts:
+      - .build/cell-use-demo-unsigned.ipa
